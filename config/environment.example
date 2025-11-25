@@ -1,0 +1,50 @@
+# Environment Configuration Template
+# Copy this file to 'environment' and fill in your actual values
+
+# AWS Configuration
+AWS_REGION=us-east-1
+AWS_ACCOUNT_ID=123456789012
+
+# EC2 Configuration
+EC2_INSTANCE_ID=i-xxxxxxxxxxxxxxxxx
+EC2_HOST=ec2-xx-xx-xx-xx.compute-1.amazonaws.com
+EC2_USER=ec2-user
+EC2_IP=xx.xx.xx.xx
+
+# Application Configuration
+APP_NAME=my-aws-app
+APP_ENV=production
+APP_PORT=8000
+APP_HOST=0.0.0.0
+
+# Database Configuration (if using RDS)
+DB_HOST=your-db.xxxxxxxxx.us-east-1.rds.amazonaws.com
+DB_PORT=5432
+DB_NAME=mydatabase
+DB_USER=dbuser
+DB_PASSWORD=your-secure-password
+
+# API Keys and Secrets
+API_KEY=your-api-key-here
+SECRET_KEY=your-secret-key-here
+
+# External Services
+EXTERNAL_API_URL=https://api.example.com
+EXTERNAL_API_KEY=your-external-api-key
+
+# Logging
+LOG_LEVEL=info
+LOG_FILE=/home/ec2-user/myapp/logs/app.log
+
+# Monitoring
+ENABLE_MONITORING=true
+CLOUDWATCH_LOG_GROUP=/aws/ec2/myapp
+
+# Security
+ALLOWED_ORIGINS=https://yourdomain.com,https://www.yourdomain.com
+SESSION_SECRET=your-session-secret-here
+
+# Feature Flags
+ENABLE_FEATURE_X=true
+ENABLE_FEATURE_Y=false
+

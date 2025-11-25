@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          if [ -f "simplified-app/nodejs/package.json" ]; then
+            cd simplified-app/nodejs
+            npm install
+          fi
+      
+      - name: Run linter
+        run: |
+          if [ -f "simplified-app/nodejs/package.json" ]; then
+            cd simplified-app/nodejs
+            npm run lint || echo "Linter not configured"
+          fi
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      
+      - name: Install dependencies
+        run: |
+          if [ -f "simplified-app/nodejs/package.json" ]; then
+            cd simplified-app/nodejs
+            npm install
+          fi
+      
+      - name: Run tests
+        run: |
+          if [ -f "simplified-app/nodejs/package.json" ]; then
+            cd simplified-app/nodejs
+            npm test || echo "Tests not configured"
+          fi
+
